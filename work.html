@@ -34,8 +34,8 @@ a:hover .roll>span:first-child,button:hover .roll>span:first-child{transform:tra
 a:hover .roll>span+span,button:hover .roll>span+span{transform:none}
 
 /* header */
-.hd{position:fixed;z-index:50;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:color-mix(in srgb,var(--bg) 0%,transparent);border-bottom:1px solid transparent;transition:background .5s var(--ez),border-color .5s var(--ez),backdrop-filter .5s}
-.hd.small{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom-color:var(--line)}
+.hd{position:fixed;z-index:50;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:transparent;border-bottom:1px solid transparent;transition:background .5s var(--ez),border-color .5s var(--ez),backdrop-filter .5s}
+.hd.small{background:var(--bg);border-bottom-color:var(--line)}
 .mark{position:relative;display:block;height:42px;font-weight:800;font-size:40px;letter-spacing:-.065em;line-height:42px}
 .mark .w{display:flex;transition:opacity .5s var(--ez)}
 .mark .w span{display:inline-block;transition:transform .7s var(--ez),opacity .5s var(--ez)}
@@ -365,7 +365,7 @@ addEventListener('keydown',e=>{if(!pv.classList.contains('on'))return;if(e.key==
 {const h=location.hash.slice(1);const i=P.findIndex(p=>slug(p.n)===h);if(i>=0)openPv(i)}
 /* fit the big "Work" */
 const wb=document.getElementById('wbig');function fitW(){wb.style.fontSize='200px';wb.style.fontSize=(200*(innerWidth-48)*.86/wb.scrollWidth).toFixed(1)+'px'}fitW();addEventListener('resize',fitW);document.fonts&&document.fonts.ready.then(fitW);
-const hd=document.getElementById('hd');function loop(){hd.classList.toggle('small',scrollY>60);if(!SHOT)requestAnimationFrame(loop)}requestAnimationFrame(loop);
+const hd=document.getElementById('hd');function loop(){hd.classList.toggle('small',scrollY>4);if(!SHOT)requestAnimationFrame(loop)}requestAnimationFrame(loop);
 /* reveal + counters */
 const count=b=>{const n=+b.dataset.n,pre=b.dataset.pre||'',suf=b.dataset.suf||'';if(SHOT){b.textContent=pre+n+suf;return}const t0=performance.now();const f=now=>{const q=clamp((now-t0)/1500),v=1-Math.pow(1-q,4);b.textContent=pre+Math.round(n*v)+suf;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);const b=t.querySelector&&t.querySelector('b[data-n]');if(b)count(b)}),{threshold:.15});
