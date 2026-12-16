@@ -72,7 +72,7 @@ html.dark .dd{background:#262626}
 .itx h2{font-weight:500;font-size:clamp(34px,4.4vw,63px);line-height:1.06;letter-spacing:-.04em;margin-top:18px}
 .itx .s{margin-top:44px;color:var(--ink2);font-size:16.5px}
 .wheel{position:absolute;left:50%;top:0;width:0;height:0;will-change:transform,opacity}
-.cd{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*.6964);margin:calc(var(--cw)*-.3482) 0 0 calc(var(--cw)*-.5);border-radius:16px;overflow:hidden;background:var(--soft);box-shadow:0 22px 40px -14px rgba(0,0,0,.28)}
+.cd{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*.625);margin:calc(var(--cw)*-.3125) 0 0 calc(var(--cw)*-.5);border-radius:16px;overflow:hidden;background:var(--soft);box-shadow:0 22px 40px -14px rgba(0,0,0,.28)}
 .cd img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ez)}
 .cd:hover img{transform:scale(1.06)}
 .cd b{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.94);color:#1b1b1b;font-size:12.5px;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .5s var(--ez),transform .6s var(--ez)}
@@ -251,7 +251,7 @@ html.shot *{transition:none!important;animation-play-state:paused!important}html
   <section class="wrap sec" id="numbers">
     <h2 class="h2"><span class="ln"><span>The work,</span></span><span class="ln"><span>in numbers.</span></span></h2>
     <div class="stats">
-      <div class="stat rv"><b data-n="18" data-suf=" projects">0</b><p>Across product, web and brand, in this portfolio</p></div>
+      <div class="stat rv"><b data-n="19" data-suf=" projects">0</b><p>Across product, web and brand, in this portfolio</p></div>
       <div class="stat rv"><b data-n="4" data-pre="~" data-suf=" years">0</b><p>Designing for agencies, studios and startups</p></div>
       <div class="stat rv"><b data-n="4" data-suf=" brand books">0</b><p>Identity systems with logo, type, colour and usage rules</p></div>
     </div>
@@ -299,24 +299,25 @@ if(SHOT)document.documentElement.classList.add('shot');if(AT)document.documentEl
 try{if(localStorage.getItem('mode')==='dark')document.documentElement.classList.add('dark')}catch(e){}
 const BE="https://www.behance.net/anasjabbar",G=id=>"https://www.behance.net/gallery/"+id;
 const P=[
- {n:"Lumus",s:"Learning platform, web app and mobile",c:"Product",img:"lumus",url:BE},
- {n:"Elite Labs",s:"Website for a design-subscription agency",c:"Web",img:"elite",url:BE},
- {n:"AK Projects",s:"Visual identity and applications",c:"Brand",img:"ak",url:BE},
- {n:"Traino.ai",s:"AI training platform, admin dashboard",c:"Product",img:"traino",url:BE},
  {n:"Digitaro",s:"Studio website and brand direction",c:"Web",img:"digitaro",url:BE},
+ {n:"Elite Labs",s:"Website for a design-subscription agency",c:"Web",img:"elite",url:BE},
  {n:"XCIS AI",s:"Brand guidelines",c:"Brand",img:"xcis",url:BE},
- {n:"Syncora",s:"Clinical trial management app",c:"Product",img:"syncora",url:G(209693285)},
+ {n:"AK Projects",s:"Visual identity and applications",c:"Brand",img:"ak",url:BE},
+ {n:"Lumus",s:"Learning platform, web app and mobile",c:"Product",img:"lumus",url:BE},
+ {n:"Traino.ai",s:"AI training platform, admin dashboard",c:"Product",img:"traino",url:BE},
  {n:"MP Immigrations",s:"Visa consultancy website",c:"Web",img:"mpweb",url:BE},
- {n:"Florabox",s:"Brand book for a florist",c:"Brand",img:"florabox",url:BE},
- {n:"Zzoma",s:"Sleep apnea companion app",c:"Product",img:"zzoma",url:G(209948959)},
- {n:"Deeper Muslim",s:"Website for a coaching practice",c:"Web",img:"deeper",url:BE},
  {n:"MP Immigration",s:"Brand book and social posts",c:"Brand",img:"mpbrand",url:BE},
- {n:"Junction PC",s:"IT services website",c:"Web",img:"junction",url:G(207337919)},
+ {n:"Florabox",s:"Brand book for a florist",c:"Brand",img:"florabox",url:BE},
+ {n:"Deeper Muslim",s:"Website for a coaching practice",c:"Web",img:"deeper",url:BE},
  {n:"WLDA Tech",s:"Community and events website",c:"Web",img:"wlda",url:BE},
+ {n:"SMAX",s:"Sneaker e-commerce website",c:"Web",img:"smax",url:BE},
+ {n:"Zzoma",s:"Sleep apnea companion app",c:"Product",img:"zzoma",url:G(209948959)},
+ {n:"Syncora",s:"Clinical trial management app",c:"Product",img:"syncora",url:G(209693285)},
+ {n:"GreenKey4Life",s:"Web page for a sleep-improvement platform",c:"Web",img:"greenkey",url:G(209329321)},
  {n:"CLESIGN",s:"Digital agency website",c:"Web",img:"clesign",url:BE},
+ {n:"Junction PC",s:"IT services website",c:"Web",img:"junction",url:G(207337919)},
  {n:"Funtoh",s:"Branding platform website",c:"Web",img:"funtoh",url:G(207331493)},
- {n:"Anesign",s:"Design studio website",c:"Web",img:"anesign",url:G(207327011)},
- {n:"SMAX",s:"Sneaker e-commerce website",c:"Web",img:"smax",url:BE}];
+ {n:"Anesign",s:"Design studio website",c:"Web",img:"anesign",url:G(207327011)}];
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
 const ARW='<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H2.5M9 1v6.5" stroke="currentColor" stroke-width="1.3"/></svg>';
 
