@@ -34,8 +34,8 @@ a:hover .roll>span:first-child,button:hover .roll>span:first-child{transform:tra
 a:hover .roll>span+span,button:hover .roll>span+span{transform:none}
 
 /* header */
-.hd{position:fixed;z-index:50;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;pointer-events:none}
-.hd>*{pointer-events:auto}
+.hd{position:fixed;z-index:50;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:color-mix(in srgb,var(--bg) 0%,transparent);border-bottom:1px solid transparent;transition:background .5s var(--ez),border-color .5s var(--ez),backdrop-filter .5s}
+.hd.small{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom-color:var(--line)}
 .mark{position:relative;display:block;height:42px;font-weight:800;font-size:40px;letter-spacing:-.065em;line-height:42px}
 .mark .w{display:flex;transition:opacity .5s var(--ez)}
 .mark .w span{display:inline-block;transition:transform .7s var(--ez),opacity .5s var(--ez)}
