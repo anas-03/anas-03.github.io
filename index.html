@@ -251,7 +251,7 @@ html.shot *{transition:none!important;animation-play-state:paused!important}html
   <section class="wrap sec" id="numbers">
     <h2 class="h2"><span class="ln"><span>The work,</span></span><span class="ln"><span>in numbers.</span></span></h2>
     <div class="stats">
-      <div class="stat rv"><b data-n="19" data-suf=" projects">0</b><p>Across product, web and brand, in this portfolio</p></div>
+      <div class="stat rv"><b data-n="18" data-suf=" projects">0</b><p>Across product, web and brand, in this portfolio</p></div>
       <div class="stat rv"><b data-n="4" data-pre="~" data-suf=" years">0</b><p>Designing for agencies, studios and startups</p></div>
       <div class="stat rv"><b data-n="4" data-suf=" brand books">0</b><p>Identity systems with logo, type, colour and usage rules</p></div>
     </div>
@@ -293,31 +293,13 @@ html.shot *{transition:none!important;animation-play-state:paused!important}html
   </div>
 </div>
 
+<script src="projects.js"></script>
 <script>
 const Q=new URLSearchParams(location.search),SHOT=Q.has('shot'),FP=Q.get('p'),AT=FP!==null;
 if(SHOT)document.documentElement.classList.add('shot');if(AT)document.documentElement.classList.add('notr');
 try{if(localStorage.getItem('mode')==='dark')document.documentElement.classList.add('dark')}catch(e){}
 const BE="https://www.behance.net/anasjabbar",G=id=>"https://www.behance.net/gallery/"+id;
-const P=[
- {n:"Digitaro",s:"Studio website and brand direction",c:"Web",img:"digitaro",url:BE},
- {n:"Elite Labs",s:"Website for a design-subscription agency",c:"Web",img:"elite",url:BE},
- {n:"XCIS AI",s:"Brand guidelines",c:"Brand",img:"xcis",url:BE},
- {n:"AK Projects",s:"Visual identity and applications",c:"Brand",img:"ak",url:BE},
- {n:"Lumus",s:"Learning platform, web app and mobile",c:"Product",img:"lumus",url:BE},
- {n:"Traino.ai",s:"AI training platform, admin dashboard",c:"Product",img:"traino",url:BE},
- {n:"MP Immigrations",s:"Visa consultancy website",c:"Web",img:"mpweb",url:BE},
- {n:"MP Immigration",s:"Brand book and social posts",c:"Brand",img:"mpbrand",url:BE},
- {n:"Florabox",s:"Brand book for a florist",c:"Brand",img:"florabox",url:BE},
- {n:"Deeper Muslim",s:"Website for a coaching practice",c:"Web",img:"deeper",url:BE},
- {n:"WLDA Tech",s:"Community and events website",c:"Web",img:"wlda",url:BE},
- {n:"SMAX",s:"Sneaker e-commerce website",c:"Web",img:"smax",url:BE},
- {n:"Zzoma",s:"Sleep apnea companion app",c:"Product",img:"zzoma",url:G(209948959)},
- {n:"Syncora",s:"Clinical trial management app",c:"Product",img:"syncora",url:G(209693285)},
- {n:"GreenKey4Life",s:"Web page for a sleep-improvement platform",c:"Web",img:"greenkey",url:G(209329321)},
- {n:"CLESIGN",s:"Digital agency website",c:"Web",img:"clesign",url:BE},
- {n:"Junction PC",s:"IT services website",c:"Web",img:"junction",url:G(207337919)},
- {n:"Funtoh",s:"Branding platform website",c:"Web",img:"funtoh",url:G(207331493)},
- {n:"Anesign",s:"Design studio website",c:"Web",img:"anesign",url:G(207327011)}];
+const P=(window.PROJECTS||[]).map(p=>({n:p.n,s:p.s,c:p.c,img:p.k,k:p.k,url:'project.html#'+p.k}));
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
 const ARW='<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H2.5M9 1v6.5" stroke="currentColor" stroke-width="1.3"/></svg>';
 
@@ -333,7 +315,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)}
 /* intro: wheel */
 const wheel=document.getElementById('wheel'),intro=document.getElementById('intro'),itx=document.getElementById('itx');
 const N=29,STEP=360/N; /* ~12.4° between cards */
-wheel.innerHTML=Array.from({length:N},(_,i)=>{const p=P[i%P.length];return `<a class="cd" href="work.html#${p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}"><img src="img/q-${p.img}.jpg" alt="${p.n}"><b>${p.n}</b></a>`}).join('');
+wheel.innerHTML=Array.from({length:N},(_,i)=>{const p=P[i%P.length];return `<a class="cd" href="${p.url}"><img src="img/q-${p.img}.jpg" alt="${p.n}"><b>${p.n}</b></a>`}).join('');
 const cds=[...wheel.children];
 /* statement: chars */
 const stm=document.getElementById('stm');let k=0;stm.innerHTML=stm.textContent.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span class="c">${c}</span>`).join('')}</span>`).join(' ');
